@@ -37,8 +37,10 @@ const MAX_CHARS = 240;
 
 // Where the grader looks for the entry. The sandbox mounts this
 // directory, so we only ever create it (recursive) and overwrite the
-// file inside it -- never delete the folder itself.
-const OUTPUT_DIR = "/output";
+// file inside it -- never delete the folder itself. OUTPUT_DIR lets a
+// local run aim the same write at a scratch folder instead, so the
+// gate can be verified without touching the grader's mount.
+const OUTPUT_DIR = process.env.OUTPUT_DIR ?? "/output";
 const OUTPUT_FILE = join(OUTPUT_DIR, "entry.txt");
 
 /**
